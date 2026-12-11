@@ -1,592 +1,539 @@
 // ============================================================================
-// VRAGENLIJSTEN PER NIVEAU & SHUFFLE-LOGICA (SECURITY)
-// ============================================================================
-
-// ============================================================================
-// VRAGENLIJSTEN PER NIVEAU (SECURITY) & SHUFFLE-LOGICA
+// VRAGENLIJSTEN PER NIVEAU (E1, C1-2 & C4) & SHUFFLE-/HASH-LOGICA
 // ============================================================================
 
 const vragenPerNiveau = {
     makkelijk: [
-        // System Security (2)
+        // Soorten computers & Hardware - E1 H3 & H4 (3)
         {
-            cat: "System Security",
-            q: "V1: Wat is een Covert Channel?",
+            cat: "Hardware & Computers",
+            q: "V1: Welke computer is gebouwd voor extreme rekensnelheid bij weersvoorspellingen?",
             a: [
-                "Een beveiligde verbinding met een VPN-server",
-                "Een verborgen kanaal via normaal dataverkeer",
-                "Een snelle verbinding met het werkgeheugen",
-                "Een fysieke fout in een microchip of kabel"
-            ],
-            correct: 1
-        },
-        {
-            cat: "System Security",
-            q: "V2: Wat gebeurt er bij image steganografie?",
-            a: [
-                "Geheime data wordt in pixels verstopt",
-                "Een foto wordt met een wachtwoord gelockt",
-                "Een afbeelding wordt kleiner opgeslagen",
-                "De kleuren worden voor drukwerk aangepast"
-            ],
-            correct: 0
-        },
-
-        // Software Security (2)
-        {
-            cat: "Software Security",
-            q: "V3: Waarvoor gebruik je de tool Ghidra?",
-            a: [
-                "Voor het scannen van open netwerkpoorten",
-                "Voor het versleutelen van een harde schijf",
-                "Voor het reverse engineeren van programma's",
-                "Voor het blokkeren van verdachte e-mails"
+                "Een personal computer",
+                "Een embedded system",
+                "Een supercomputer",
+                "Een standaard server"
             ],
             correct: 2
         },
         {
-            cat: "Software Security",
-            q: "V4: Wanneer ontstaat een buffer overflow?",
+            cat: "Hardware & Computers",
+            q: "V2: Welk geheugen raakt zijn inhoud kwijt zodra de computer uitgaat?",
             a: [
-                "Als een website te veel bezoekers krijgt",
-                "Als een wachtwoord te kort en simpel is",
-                "Als een harde schijf helemaal vol raakt",
-                "Als meer data binnenkomt dan in RAM past"
-            ],
-            correct: 3
-        },
-
-        // Internet Security (2)
-        {
-            cat: "Internet Security",
-            q: "V5: Welk poortnummer hoort standaard bij HTTPS?",
-            a: [
-                "Poort 22",
-                "Poort 25",
-                "Poort 80",
-                "Poort 443"
-            ],
-            correct: 3
-        },
-        {
-            cat: "Internet Security",
-            q: "V6: Waarvoor gebruik je het programma Nmap?",
-            a: [
-                "Om netwerken en open poorten te scannen",
-                "Om bestanden op afstand te versleutelen",
-                "Om websites sneller in beeld te brengen",
-                "Om verloren wachtwoorden te herstellen"
+                "RAM (werkgeheugen)",
+                "ROM (opstartgeheugen)",
+                "SSD (solid state disk)",
+                "HDD (hard disk drive)"
             ],
             correct: 0
         },
-
-        // Enterprise Security (2)
         {
-            cat: "Enterprise Security",
-            q: "V7: Waarvoor dient het raamwerk MITRE ATT&CK?",
+            cat: "Hardware & Computers",
+            q: "V3: Welk onderdeel is een actuator die een fysieke actie uitvoert?",
             a: [
-                "Het opslaan van gevoelige klantgegevens",
-                "Het in kaart brengen van aanvalstechnieken",
-                "Het automatisch updaten van webbrowsers",
-                "Het berekenen van boetes bij een datalek"
+                "Een lichtsensor in een scherm",
+                "Een microfoon in een telefoon",
+                "Een warmtesensor op een chip",
+                "Een trilmotor in een telefoon"
+            ],
+            correct: 3
+        },
+
+        // Software & Drielagenmodel - E1 H1, H2 & H5 (3)
+        {
+            cat: "Software & Lagenmodel",
+            q: "V4: Uit welke drie lagen bestaat het drielagenmodel?",
+            a: [
+                "Hardware, internet en software",
+                "Fysiek, logisch en toepassingen",
+                "Invoer, verwerking en uitvoer",
+                "Client, server en webservice"
             ],
             correct: 1
         },
         {
-            cat: "Enterprise Security",
-            q: "V8: Welke wet beschermt persoonsgegevens in Europa?",
+            cat: "Software & Lagenmodel",
+            q: "V5: Welke software zorgt dat het besturingssysteem een printer kan aansturen?",
             a: [
-                "De AVG",
-                "De NEN",
-                "De ISO",
-                "De SSH"
+                "Een emulator",
+                "Een browser",
+                "Een driver",
+                "Een firewall"
+            ],
+            correct: 2
+        },
+        {
+            cat: "Software & Lagenmodel",
+            q: "V6: Wat is een voorbeeld van standaardsoftware voor een groot publiek?",
+            a: [
+                "De aangiftesoftware van de Belastingdienst",
+                "Het eigen ontwerpsysteem van IKEA",
+                "Een tekstverwerker zoals Microsoft Word",
+                "Een speciaal geschreven kassasysteem"
+            ],
+            correct: 2
+        },
+
+        // Datacommunicatie - E1 H6 (3)
+        {
+            cat: "Datacommunicatie",
+            q: "V7: Wat is een LAN (Local Area Network)?",
+            a: [
+                "Een netwerk binnen één gebouw of beperkte ruimte",
+                "Een netwerk dat meerdere steden of landen verbindt",
+                "Een programma dat webadressen omzet naar nummers",
+                "Een protocol voor het versturen van e-mailberichten"
+            ],
+            correct: 0
+        },
+        {
+            cat: "Datacommunicatie",
+            q: "V8: Welke kabel verstuurt data via lichtsignalen voor maximale snelheid?",
+            a: [
+                "Een UTP-koperkabel",
+                "Een STP-koperkabel",
+                "Een stroomnetkabel",
+                "Een glasvezelkabel"
+            ],
+            correct: 3
+        },
+        {
+            cat: "Datacommunicatie",
+            q: "V9: Wat doet DNS wanneer je een website-adres (URL) intypt?",
+            a: [
+                "Het zoekt het bijbehorende IP-adres op",
+                "Het versleutelt het verkeer naar de site",
+                "Het blokkeert malware op de internetlijn",
+                "Het versterkt het draadloze wifisignaal"
             ],
             correct: 0
         },
 
-        // SQL-injectie (2)
+        // Informatie, Data & Big Data - C1-2 (3)
         {
-            cat: "SQL-injectie",
-            q: "V9: Wat is een DBMS zoals MySQL?",
+            cat: "Informatie & Big Data",
+            q: "V10: Wat ontstaat er wanneer een informatiesysteem data verwerkt?",
             a: [
-                "Een taal voor het bouwen van websites",
-                "Software om databases mee te beheren",
-                "Een protocol voor veilig webverkeer",
-                "Hardware voor het koelen van servers"
+                "Hardware",
+                "Informatie",
+                "Metadata",
+                "Compressie"
             ],
             correct: 1
         },
         {
-            cat: "SQL-injectie",
-            q: "V10: Met welk SQL-commando haal je gegevens op?",
+            cat: "Informatie & Big Data",
+            q: "V11: Met welke software beheer en raadpleeg je een database?",
             a: [
-                "GET",
-                "INSERT",
-                "SELECT",
-                "DELETE"
-            ],
-            correct: 2
-        },
-
-        // Cryptografie (3)
-        {
-            cat: "Cryptografie",
-            q: "V11: Hoe noem je een bericht nadat het is versleuteld?",
-            a: [
-                "Plaintext",
-                "Hypertext",
-                "Checklist",
-                "Ciphertext"
+                "Een NIC",
+                "Een DNS",
+                "Een LAN",
+                "Een DBMS"
             ],
             correct: 3
         },
         {
-            cat: "Cryptografie",
-            q: "V12: Hoe werkt de Caesarversleuteling?",
+            cat: "Informatie & Big Data",
+            q: "V12: Wat betekent 'correlatie' bij data-analyse?",
             a: [
-                "Letters schuiven plaatsen op in het alfabet",
-                "Woorden worden van achter naar voren gezet",
-                "Elke letter wordt door een cijfer vervangen",
-                "Alle klinkers worden uit de tekst gehaald"
+                "Het verwijderen van dubbele gegevens",
+                "Het opslaan van bestanden in de cloud",
+                "De samenhang tussen verschillende data",
+                "De snelheid waarmee data binnenkomt"
+            ],
+            correct: 2
+        },
+
+        // Beeld, Geluid & Compressie - C4 (3)
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V13: Hoe slaat een bitmapafbeelding een beeld op?",
+            a: [
+                "Door vormen, maten en locaties te beschrijven",
+                "Door iedere losse pixel apart op te slaan",
+                "Door alleen veranderingen per frame te bewaren",
+                "Door geluidsgolven om te zetten in kleuren"
+            ],
+            correct: 1
+        },
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V14: In welke eenheid wordt de sample rate van geluid uitgedrukt?",
+            a: [
+                "In Hertz (Hz)",
+                "In Bytes (B)",
+                "In Pixels (px)",
+                "In MIPS (ips)"
             ],
             correct: 0
         },
         {
-            cat: "Cryptografie",
-            q: "V13: Hoeveel sleutels gebruik je bij symmetrische encryptie?",
+            cat: "Beeld, Geluid & Compressie",
+            q: "V15: Waaraan zie je meestal welk bestandsformaat een bestand heeft?",
             a: [
-                "Geen enkele digitale sleutel",
-                "Twee verschillende sleutels",
-                "Drie gekoppelde hoofdsleutels",
-                "Eén gedeelde geheime sleutel"
-            ],
-            correct: 3
-        },
-
-        // Basis E2 (2)
-        {
-            cat: "Basis (E2)",
-            q: "V14: Waar staat de afkorting CIA in cybersecurity voor?",
-            a: [
-                "Control, Identification, Authentication",
-                "Cryptography, Inspection, Authorization",
-                "Confidentiality, Integrity, Availability",
-                "Cybersecurity, Internet, Authentication"
-            ],
-            correct: 2
-        },
-        {
-            cat: "Basis (E2)",
-            q: "V15: Wat doet ransomware op een besmette computer?",
-            a: [
-                "Het toont telkens ongewenste reclame",
-                "Het versleutelt bestanden voor losgeld",
-                "Het vertraagt alleen de internetrouter",
-                "Het verwijdert verouderde programma's"
+                "Aan de datum van het bestand",
+                "Aan de extensie van de naam",
+                "Aan de grootte in kilobytes",
+                "Aan de map op de harde schijf"
             ],
             correct: 1
         }
     ],
 
     gemiddeld: [
-        // System Security (2)
+        // Soorten computers & Hardware - E1 H3 & H4 (3)
         {
-            cat: "System Security",
-            q: "V1: Wat is het verschil tussen een Side Channel en een Covert Channel?",
+            cat: "Hardware & Computers",
+            q: "V1: Wat is het belangrijkste verschil tussen een supercomputer en een mainframe?",
             a: [
-                "Side is onbedoeld lekken; Covert is bewust verstoppen",
-                "Side gebeurt via internet; Covert alleen op een USB",
-                "Side gebruikt software; Covert werkt alleen met RAM",
-                "Side is altijd legaal; Covert is alleen voor beheer"
-            ],
-            correct: 0
-        },
-        {
-            cat: "System Security",
-            q: "V2: Wat doet een aanvaller bij fault injection?",
-            a: [
-                "Een extra chip plaatsen tijdens het fabricageproces",
-                "Bewust spanning verstoren om beveiliging te omzeilen",
-                "Het stroomverbruik meten om een sleutel af te lezen",
-                "Een verborgen boodschap opslaan in de laatste pixels"
-            ],
-            correct: 1
-        },
-
-        // Software Security (2)
-        {
-            cat: "Software Security",
-            q: "V3: Wat is het verschil tussen een dictionary attack en credential stuffing?",
-            a: [
-                "Dictionary kraakt één account; stuffing stuurt nepmails rond",
-                "Dictionary gebruikt bots; stuffing gebeurt altijd handmatig",
-                "Dictionary test woordenlijsten; stuffing test gelekte logins",
-                "Dictionary werkt op apps; stuffing werkt alleen op databases"
+                "Supercomputer draait op accu's; mainframe werkt alleen op glasvezel",
+                "Supercomputer verwerkt pintransacties; mainframe maakt weerberichten",
+                "Supercomputer focust op rekensnelheid; mainframe op betrouwbaarheid",
+                "Supercomputer is voor één gebruiker; mainframe is voor het thuisnetwerk"
             ],
             correct: 2
         },
         {
-            cat: "Software Security",
-            q: "V4: Hoe helpt rate limiting tegen een brute-force-aanval?",
+            cat: "Hardware & Computers",
+            q: "V2: Wat beschrijft de Wet van Moore?",
             a: [
-                "Het versleutelt het wachtwoord direct met een salt",
-                "Het vertraagt of blokkeert na te veel foute pogingen",
-                "Het dwingt gebruikers een langer wachtwoord te maken",
-                "Het vervangt alle wachtwoorden door een vingerafdruk"
+                "Het aantal transistors op een chip verdubbelt elke twee jaar",
+                "De grootte van een harde schijf halveert ongeveer elke twee jaar",
+                "De snelheid van glasvezel verdubbelt automatisch elk nieuw jaar",
+                "Het stroomverbruik van een server daalt elk jaar met de helft"
+            ],
+            correct: 0
+        },
+        {
+            cat: "Hardware & Computers",
+            q: "V3: Wat is het verschil tussen verwerkingssnelheid en kloksnelheid van een CPU?",
+            a: [
+                "Verwerkingssnelheid in Hz; kloksnelheid in mips",
+                "Verwerkingssnelheid in mips; kloksnelheid in Hz",
+                "Verwerkingssnelheid in GB; kloksnelheid in kbps",
+                "Verwerkingssnelheid in bits; kloksnelheid in kHz"
             ],
             correct: 1
         },
 
-        // Internet Security (2)
+        // Software & Drielagenmodel - E1 H1, H2 & H5 (3)
         {
-            cat: "Internet Security",
-            q: "V5: Waarvoor dient SSH (Secure Shell) op poort 22?",
+            cat: "Software & Lagenmodel",
+            q: "V4: Wat is het verschil tussen een emulator en een virtuele machine?",
             a: [
-                "Onversleutelde webpagina's ophalen van een server",
-                "E-mailberichten versturen tussen twee mailservers",
-                "Een systeem op afstand versleuteld beheren via CLI",
-                "Het eigen IP-adres verbergen via meerdere landen"
-            ],
-            correct: 2
-        },
-        {
-            cat: "Internet Security",
-            q: "V6: Wat doet een VPN met jouw internetverkeer?",
-            a: [
-                "Het stuurt verkeer versleuteld via een VPN-server",
-                "Het verwijdert automatisch alle malware op je pc",
-                "Het vervangt het HTTPS-certificaat van elke site",
-                "Het slaat al jouw wachtwoorden op in de browser"
-            ],
-            correct: 0
-        },
-
-        // Enterprise Security (2)
-        {
-            cat: "Enterprise Security",
-            q: "V7: Wat is het verschil tussen wetten (AVG) en normen (ISO/NEN)?",
-            a: [
-                "Wetten gelden voor scholen; normen voor bedrijven",
-                "Wetten gaan over hardware; normen over software",
-                "Wetten zijn vrijwillig; normen zijn altijd verplicht",
-                "Wetten zijn verplicht; normen tonen kwaliteit aan"
+                "Emulator beheert de harde schijf; VM vertaalt opdrachten naar GPU",
+                "Emulator is voor webhosting; VM is alleen bedoeld voor oude games",
+                "Emulator is gratis open source; VM vereist altijd een dure licentie",
+                "Emulator bootst ander apparaat na; VM draait extra pc op één pc"
             ],
             correct: 3
         },
         {
-            cat: "Enterprise Security",
-            q: "V8: Wat is het verschil tussen logging en monitoren?",
+            cat: "Software & Lagenmodel",
+            q: "V5: Welke interface gebruik je bij commando's zoals `dir` en `cd`?",
             a: [
-                "Logging blokkeert aanvallen; monitoren maakt een back-up",
-                "Logging legt vast wat gebeurde; monitoren kijkt live mee",
-                "Logging werkt in de cloud; monitoren werkt alleen lokaal",
-                "Logging is voor gebruikers; monitoren is voor de politie"
-            ],
-            correct: 1
-        },
-
-        // SQL-injectie (2)
-        {
-            cat: "SQL-injectie",
-            q: "V9: Wat is het effect van ' OR 1=1 -- in een kwetsbaar inlogveld?",
-            a: [
-                "De hele tabel met gebruikers wordt direct gewist",
-                "Het wachtwoord wordt zichtbaar als platte tekst",
-                "De database wordt tijdelijk onbereikbaar gemaakt",
-                "De voorwaarde wordt altijd waar en omzeilt de login"
-            ],
-            correct: 3
-        },
-        {
-            cat: "SQL-injectie",
-            q: "V10: Hoe voorkomen prepared statements een SQL-injectie?",
-            a: [
-                "Door invoer van gebruikers automatisch te versleutelen",
-                "Door alle leestekens uit de database te verwijderen",
-                "Door de SQL-structuur en invoerdata strikt te scheiden",
-                "Door het aantal inlogpogingen per minuut te beperken"
-            ],
-            correct: 2
-        },
-
-        // Cryptografie (3)
-        {
-            cat: "Cryptografie",
-            q: "V11: Waarom is Caesarversleuteling makkelijk te kraken?",
-            a: [
-                "De sleutelruimte is maar 25 en frequentie verraadt letters",
-                "De ontvanger moet de public key telkens openbaar versturen",
-                "De tekst wordt zonder wachtwoord opgeslagen in de database",
-                "De sleutel moet minstens even lang zijn als het hele woord"
-            ],
-            correct: 0
-        },
-        {
-            cat: "Cryptografie",
-            q: "V12: Waarom wordt een wachtwoord gehasht in plaats van versleuteld?",
-            a: [
-                "Een hash is korter en past makkelijker in een tabel",
-                "Een hash werkt alleen samen met een SSL-certificaat",
-                "Een hash kun je niet terugrekenen naar het wachtwoord",
-                "Een hash verandert automatisch na elke inlogpoging"
+                "Een GUI (Graphical User Interface)",
+                "Een VUI (Voice User Interface)",
+                "Een CLI (Command Line Interface)",
+                "Een API (Application Interface)"
             ],
             correct: 2
         },
         {
-            cat: "Cryptografie",
-            q: "V13: Wat is het belangrijkste voordeel van AES boven DES?",
+            cat: "Software & Lagenmodel",
+            q: "V6: Microsoft Word start niet op, terwijl andere apps wel werken. Welke laag faalt?",
             a: [
-                "AES werkt met een public key en een private key",
-                "AES hoeft de sleutel nooit met de ontvanger te delen",
-                "AES maakt bestanden ook een stuk kleiner op schijf",
-                "AES gebruikt veel langere sleutels en is moderner"
+                "De fysieke laag",
+                "De logische laag",
+                "De toepassingenlaag",
+                "De netwerklaag"
+            ],
+            correct: 2
+        },
+
+        // Datacommunicatie - E1 H6 (3)
+        {
+            cat: "Datacommunicatie",
+            q: "V7: Wat is het verschil tussen een MAC-adres en een IP-adres?",
+            a: [
+                "Een MAC-adres wisselt per netwerk; een IP-adres staat vast op de NIC",
+                "Een MAC-adres staat vast op de NIC; een IP-adres wisselt per netwerk",
+                "Een MAC-adres is alleen voor Apple; een IP-adres is voor Windows",
+                "Een MAC-adres werkt op internet; een IP-adres werkt alleen offline"
+            ],
+            correct: 1
+        },
+        {
+            cat: "Datacommunicatie",
+            q: "V8: Waarom gebruiken we tegenwoordig IPv6 naast IPv4?",
+            a: [
+                "IPv4 werkt alleen via koperen kabels en niet op wifi",
+                "IPv4 heeft te weinig unieke adressen voor het internet",
+                "IPv4 kan geen domeinnamen via DNS meer doorsturen",
+                "IPv4 ondersteunt geen versleuteld verkeer via HTTPS"
+            ],
+            correct: 1
+        },
+        {
+            cat: "Datacommunicatie",
+            q: "V9: Wat is het verschil tussen een switch en een router?",
+            a: [
+                "Een switch versterkt het wifisignaal; een router zet URL's om in IP's",
+                "Een switch verbindt twee landen; een router verbindt muis en toetsenbord",
+                "Een switch stuurt e-mails door; een router controleert op computervirussen",
+                "Een switch verbindt apparaten in een LAN; een router verbindt netwerken"
             ],
             correct: 3
         },
 
-        // Basis E2 (2)
+        // Informatie, Data & Big Data - C1-2 (3)
         {
-            cat: "Basis (E2)",
-            q: "V14: Wat is het verschil tussen authenticatie en autorisatie?",
+            cat: "Informatie & Big Data",
+            q: "V10: Waarom gebruiken apps een webservice in plaats van directe toegang tot een DBMS?",
             a: [
-                "Authenticatie checkt wie je bent; autorisatie wat je mag",
-                "Authenticatie checkt wat je mag; autorisatie wie je bent",
-                "Authenticatie gebruikt 2FA; autorisatie gebruikt encryptie",
-                "Authenticatie is voor apps; autorisatie is voor netwerken"
+                "Voor makkelijkere uitwisseling en een extra beveiligingslaag",
+                "Omdat een DBMS geen gegevens kan opslaan voor mobiele apps",
+                "Zodat gebruikers zelf direct tabellen kunnen verwijderen",
+                "Omdat JSON-bestanden anders niet over wifi verstuurd worden"
             ],
             correct: 0
         },
         {
-            cat: "Basis (E2)",
-            q: "V15: Wat betekent de 3-2-1-regel voor back-ups?",
+            cat: "Informatie & Big Data",
+            q: "V11: Welk verschil tussen JSON en XML klopt?",
             a: [
-                "3 schijven, 2 wachtwoorden, 1 keer per week testen",
-                "3 kopieën, 2 soorten opslag, 1 op een andere locatie",
-                "3 apparaten, 2 cloudaccounts, 1 map met wachtwoorden",
-                "3 beheerders, 2 firewalls, 1 kopie op een USB-stick"
+                "JSON is ouder en bevat alleen tekst; XML is compacter en sneller",
+                "JSON wordt gebruikt voor afbeeldingen; XML is bedoeld voor geluid",
+                "JSON is nieuwer, lichter en herkent getallen; XML is uitgebreider",
+                "JSON werkt uitsluitend offline; XML werkt alleen bij een webservice"
+            ],
+            correct: 2
+        },
+        {
+            cat: "Informatie & Big Data",
+            q: "V12: Een vliegmaatschappij schat in hoeveel stoelen morgen leeg blijven. Welke big-data-categorie is dit?",
+            a: [
+                "Beschrijven",
+                "Adviseren",
+                "Archiveren",
+                "Voorspellen"
+            ],
+            correct: 3
+        },
+
+        // Beeld, Geluid & Compressie - C4 (3)
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V13: Waarom is een vectorafbeelding geschikter voor een logo dan voor een foto?",
+            a: [
+                "Een vector blijft scherp bij inzoomen en legt concrete vormen vast",
+                "Een vector slaat elke pixel apart op en gebruikt meer opslagruimte",
+                "Een vector laat hoge kleurtonen weg en past alleen bij veel schaduw",
+                "Een vector bestaat uit losse frames en kan alleen bewegen op internet"
+            ],
+            correct: 0
+        },
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V14: Wat is het verschil tussen lossless en lossy compressie?",
+            a: [
+                "Lossless werkt alleen op video; lossy werkt alleen op tekst",
+                "Lossless laat geen enkel detail weg; lossy verwijdert details",
+                "Lossless maakt bestanden groter; lossy maakt bestanden kleiner",
+                "Lossless gebruikt een zip-sleutel; lossy gebruikt een vector"
             ],
             correct: 1
+        },
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V15: Hoe bespaart videocompressie de meeste opslagruimte tussen frames?",
+            a: [
+                "Door elk tweede geluidsfragment volledig uit de video te verwijderen",
+                "Door alle losse pixels van het beeld om te zetten naar een XML-lijst",
+                "Door de resolutie van het hele filmpje automatisch te verdubbelen",
+                "Door alleen de veranderingen tussen opeenvolgende frames op te slaan"
+            ],
+            correct: 3
         }
     ],
 
     moeilijk: [
-        // System Security (2)
+        // Soorten computers & Hardware - E1 H3 & H4 (3)
         {
-            cat: "System Security",
-            q: "V1: Waarom past image steganografie de LSB aan in plaats van de MSB?",
+            cat: "Hardware & Computers",
+            q: "V1: Welke computer gebruikt MPP (Massive Parallel Processing) om één groot probleem op te delen?",
             a: [
-                "De MSB kan in een afbeelding niet worden overschreven",
-                "De LSB maakt het bestand sneller op een netwerkkaart",
-                "De LSB verandert de pixelkleur nauwelijks zichtbaar",
-                "De MSB wordt al gebruikt voor de datum van de foto"
-            ],
-            correct: 2
-        },
-        {
-            cat: "System Security",
-            q: "V2: Waarom kan antivirussoftware een Hardware Trojan meestal niet vinden?",
-            a: [
-                "De manipulatie zit fysiek in de chip onder het OS",
-                "De Trojan werkt alleen zolang het scherm uit staat",
-                "Antivirus scant uitsluitend inkomend netwerkverkeer",
-                "De Trojan verwijdert zichzelf direct na het starten"
+                "Een supercomputer",
+                "Een mainframe",
+                "Een webserver",
+                "Een embedded system"
             ],
             correct: 0
         },
-
-        // Software Security (2)
         {
-            cat: "Software Security",
-            q: "V3: Waarom kan te veel invoer in C admin-rechten geven via buffer overflow?",
+            cat: "Hardware & Computers",
+            q: "V2: Hoe versnelt pipelining de werking van een processor?",
             a: [
-                "De C-compiler schakelt bij fouten het inlogscherm uit",
-                "Overtollige tekens overschrijven naastgelegen variabelen",
-                "Te lange tekst wordt door C gezien als geldig wachtwoord",
-                "Het werkgeheugen wist dan de opgeslagen wachtwoord-hash"
+                "Door de kloksnelheid tijdelijk boven de limiet te verhogen",
+                "Door deelinstructies (fetch, decode, execute) parallel te verwerken",
+                "Door alle openstaande bestanden tijdelijk naar de SSD te kopiëren",
+                "Door extra kernen uit het werkgeheugen aan de CPU toe te voegen"
             ],
             correct: 1
         },
         {
-            cat: "Software Security",
-            q: "V4: Wat is het probleem als code `if invoer == \"Welkom123\"` gebruikt?",
+            cat: "Hardware & Computers",
+            q: "V3: Wat is het verschil tussen een multicoreprocessor en een multiprocessorsysteem?",
             a: [
-                "De gebruiker kan geen hoofdletters of cijfers gebruiken",
-                "Het wachtwoord kan niet over HTTPS worden verstuurd",
-                "De browser blokkeert deze code altijd via een firewall",
-                "Het wachtwoord staat hardcoded als platte tekst in code"
-            ],
-            correct: 3
-        },
-
-        // Internet Security (2)
-        {
-            cat: "Internet Security",
-            q: "V5: Waarom gebruikt TLS zowel asymmetrische als symmetrische encryptie?",
-            a: [
-                "Asymmetrisch versleutelt grote data; symmetrisch de headers",
-                "Asymmetrisch wisselt de session key uit; symmetrisch is snel",
-                "Asymmetrisch controleert het IP-adres; symmetrisch de poort",
-                "Asymmetrisch werkt op mobiel; symmetrisch werkt op servers"
-            ],
-            correct: 1
-        },
-        {
-            cat: "Internet Security",
-            q: "V6: Welke aanval voorkomt een geldig CA-certificaat bij de TLS-handshake?",
-            a: [
-                "Een DDoS-aanval die de hele webserver overspoelt met data",
-                "Een SQL-injectie die de klantgegevens uit een tabel haalt",
-                "Een aanvaller die met een eigen public key een site nadoet",
-                "Een brute-force-aanval die alle poorten van de server test"
+                "Multicore draait op meerdere computers; multiprocessor op één moederbord",
+                "Multicore voert één taak tegelijk uit; multiprocessor gebruikt pipelining",
+                "Multicore heeft meerdere kernen op één chip; multiprocessor meerdere chips",
+                "Multicore gebruikt alleen ROM-geheugen; multiprocessor gebruikt veel RAM"
             ],
             correct: 2
         },
 
-        // Enterprise Security (2)
+        // Software & Drielagenmodel - E1 H1, H2 & H5 (3)
         {
-            cat: "Enterprise Security",
-            q: "V7: Een ziekenhuis verwerkt patiëntdata bij een spoedopname. Welke AVG-grondslag past?",
+            cat: "Software & Lagenmodel",
+            q: "V4: Een muis werkt niet op jouw laptop, maar wel op een andere laptop. Welke laag is het meest waarschijnlijk?",
             a: [
-                "Algemeen belang",
-                "Vitaal belang",
-                "Toestemming",
-                "Overeenkomst"
+                "De toepassingenlaag (een losse app)",
+                "De logische laag (OS of driver)",
+                "De fysieke laag van de muis zelf",
+                "De webservice van de fabrikant"
             ],
             correct: 1
         },
         {
-            cat: "Enterprise Security",
-            q: "V8: Een ontevreden medewerker opent met eigen login geheime dossiers. Welke MITRE-techniek is dit?",
+            cat: "Software & Lagenmodel",
+            q: "V5: Welk voorbeeld laat een software-interface (API) tussen twee programma's zien?",
             a: [
-                "Valid Accounts (T1078)",
-                "Brute Force (T1110)",
-                "Phishing (T1566)",
-                "Network DoS (T1498)"
-            ],
-            correct: 0
-        },
-
-        // SQL-injectie (2)
-        {
-            cat: "SQL-injectie",
-            q: "V9: Waarvoor gebruikt een aanvaller `UNION SELECT` bij een SQL-injectie?",
-            a: [
-                "Om het wachtwoord van een gebruiker direct te versleutelen",
-                "Om twee verschillende databaseservers aan elkaar te linken",
-                "Om de volledige login-pagina tijdelijk offline te schakelen",
-                "Om data uit een andere tabel aan de uitvoer toe te voegen"
+                "Een USB-C kabel tussen een laptop en een extern beeldscherm",
+                "Een gebruiker die via een VUI een spraakopdracht aan de auto geeft",
+                "Een systeembeheerder die met `notepad` een tekstbestand opent",
+                "De Buienradar-app die op de achtergrond weerdata ophaalt bij een server"
             ],
             correct: 3
         },
         {
-            cat: "SQL-injectie",
-            q: "V10: Waarom werkt `' OR 1=1 --` niet meer bij `WHERE user = ?`?",
+            cat: "Software & Lagenmodel",
+            q: "V6: In bestandsbeheer staat één bestand op adres 0 (grootte 4, volgende 10) en adres 10 (grootte 3). Waarom?",
             a: [
-                "De invoer wordt puur als tekst gelezen, niet als SQL-code",
-                "Het vraagteken weigert automatisch invoer met leestekens",
-                "De database verwijdert streepjes voordat de query draait",
-                "De server blokkeert direct elk account zonder beheerrecht"
+                "Het bestand staat verspreid over vrije blokken en het OS houdt dit bij",
+                "Het bestand is twee keer opgeslagen om een veilige back-up te maken",
+                "Het bestand is te groot voor het RAM en wordt in de CPU bewaard",
+                "Het bestand is met lossy compressie verkleind naar twee losse mappen"
             ],
             correct: 0
         },
 
-        // Cryptografie (3)
+        // Datacommunicatie - E1 H6 (3)
         {
-            cat: "Cryptografie",
-            q: "V11: Welke drie eisen zijn nodig voor Perfect Secrecy bij een One-Time-Pad (OTP)?",
+            cat: "Datacommunicatie",
+            q: "V7: Waarom is het geen probleem dat veel thuisnetwerken hetzelfde private IP-adres `192.168.1.10` gebruiken?",
             a: [
-                "Korte geheime sleutel, elke week vernieuwd, opgeslagen in CA",
-                "Public en private key, gedeeld via HTTPS, met een lange salt",
-                "Willekeurige sleutel, minstens zo lang als tekst, eenmalig",
-                "Vaste verschuiving, geen klinkers gebruiken, en dubbele hash"
+                "Omdat IPv6 alle dubbele IPv4-adressen automatisch omzet in een MAC-adres",
+                "Omdat een switch elk netwerk wereldwijd een eigen tijdelijk huisnummer geeft",
+                "Omdat private adressen alleen binnen het eigen LAN gelden en niet op internet",
+                "Omdat DNS het private adres vervangt door het serienummer van de router"
             ],
             correct: 2
         },
         {
-            cat: "Cryptografie",
-            q: "V12: Wat is het verschil tussen een salt en een pepper bij wachtwoord-hashes?",
+            cat: "Datacommunicatie",
+            q: "V8: Welk deel van `www.developer.apple.com` is het secondlevel domain?",
             a: [
-                "Salt versleutelt de verbinding; pepper versleutelt het bestand",
-                "Salt zit per wachtwoord bij de hash; pepper staat buiten de DB",
-                "Salt maakt wachtwoorden korter; pepper maakt hashes leesbaar",
-                "Salt werkt alleen bij AES; pepper werkt alleen bij oudere DES"
+                "`www.`",
+                "`developer.`",
+                "`.com`",
+                "`apple`"
+            ],
+            correct: 3
+        },
+        {
+            cat: "Datacommunicatie",
+            q: "V9: Je wilt een sensor 1,5 km verderop met lage kosten kleine metingen laten sturen. Welke techniek past?",
+            a: [
+                "Bluetooth",
+                "LoRaWAN",
+                "5 GHz Wifi",
+                "Twisted-pair"
             ],
             correct: 1
         },
+
+        // Informatie, Data & Big Data - C1-2 (3)
         {
-            cat: "Cryptografie",
-            q: "V13: Welk CIA-onderdeel wordt bij cryptografie vaak vervangen door Authenticity?",
+            cat: "Informatie & Big Data",
+            q: "V10: In een klantendatabase staan twee verschillende adressen voor dezelfde persoon. Welk dataprobleem is dit?",
             a: [
-                "Confidentiality",
-                "Authorization",
-                "Integrity",
-                "Availability"
+                "Incomplete data",
+                "Overcomplete data",
+                "Tegenstrijdige data",
+                "Representatieve data"
+            ],
+            correct: 2
+        },
+        {
+            cat: "Informatie & Big Data",
+            q: "V11: Wat betekent de uitspraak \"If you are not paying for the product, you are the product\"?",
+            a: [
+                "Gratis diensten verdienen vaak geld door jouw persoonlijke data te benutten",
+                "Gratis software is altijd gemaakt door een stichting zonder enig winstoogmerk",
+                "Gratis apps bevatten altijd minder opslagruimte en werken zonder webservice",
+                "Gratis websites slaan nooit gegevens op vanwege de strenge regels van de AVG"
+            ],
+            correct: 0
+        },
+        {
+            cat: "Informatie & Big Data",
+            q: "V12: Een sporthorloge meet je hartslag en een server logt inlogpogingen. Wat zijn dit in een informatiesysteem?",
+            a: [
+                "Verschillende vormen van uitvoer na data-analyse",
+                "Verschillende protocollen om e-mail te versturen",
+                "Verschillende bestandsformaten voor compressie",
+                "Verschillende bronnen waarmee data wordt verkregen"
             ],
             correct: 3
         },
 
-        // Basis E2 (2)
+        // Beeld, Geluid & Compressie - C4 (3)
         {
-            cat: "Basis (E2)",
-            q: "V14: Een besmette server wordt direct losgekoppeld om schade te stoppen. Welke maatregel is dit?",
+            cat: "Beeld, Geluid & Compressie",
+            q: "V13: Een geluidsfragment heeft een sample rate van 44,1 kHz. Wat is volgens de vuistregel de maximale toonhoogte?",
             a: [
-                "Preventie",
-                "Detectie",
-                "Repressie",
-                "Correctie"
+                "Ongeveer 44 kHz",
+                "Ongeveer 88 kHz",
+                "Ongeveer 22 kHz",
+                "Ongeveer 16 kHz"
             ],
             correct: 2
         },
         {
-            cat: "Basis (E2)",
-            q: "V15: Waarom kan de server bij end-to-end-encryptie een chatbericht niet meelezen?",
+            cat: "Beeld, Geluid & Compressie",
+            q: "V14: Een rij pixels wordt opgeslagen als \"3× groen, 4× blauw\" in plaats van elke pixel apart. Welke compressie is dit?",
             a: [
-                "Encryptie en decryptie gebeuren uitsluitend bij de eindpunten",
-                "Het bericht wordt nooit via een centrale server doorgestuurd",
-                "De server verwijdert het bericht al voordat het wordt verstuurd",
-                "Het bericht wordt tijdens verzending omgezet naar een vaste hash"
+                "Lossy compressie op afbeeldingen",
+                "Lossless compressie op afbeeldingen",
+                "Vectorcompressie op afbeeldingen",
+                "Bitratecompressie op afbeeldingen"
             ],
-            correct: 0
+            correct: 1
+        },
+        {
+            cat: "Beeld, Geluid & Compressie",
+            q: "V15: Hoe maakt MP3 een muziekbestand veel kleiner terwijl je nauwelijks verschil hoort?",
+            a: [
+                "Door herhalende geluidsgolven samen te vatten zonder ook maar één detail te missen",
+                "Door alle geluidsgolven om te zetten in wiskundige vectoren met vorm en locatie",
+                "Door de muziek eerst als archiefbestand in te pakken met de extensie .zip of .rar",
+                "Door tonen boven 16 kHz weg te laten bij afleiding en de bitrate te verlagen"
+            ],
+            correct: 3
         }
     ]
 };
-
-// Schudt een kopie van een array in willekeurige volgorde (Fisher-Yates shuffle)
-function shuffleArray(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
-// Koppelt de willekeurig geschudde vragen aan de 15 vraagposities op het speelveld
-function loadQuestionsForDifficulty(niveau) {
-    const origineleLijst = vragenPerNiveau[niveau] || vragenPerNiveau.gemiddeld;
-    const geschuddeLijst = shuffleArray(origineleLijst);
-
-    questions = vraagPosities.map((pos, index) => {
-        const vraagData = geschuddeLijst[index];
-        const schoneVraagTekst = vraagData
-            ? `V${index + 1}: ` + vraagData.q.replace(/^V\d+:\s*/, "")
-            : "";
-
-        return {
-            index: index,
-            x: pos.x,
-            y: pos.y,
-            w: pos.w,
-            h: pos.h,
-            active: Boolean(vraagData),
-            hintUsed: false,
-            cat: vraagData ? vraagData.cat : "",
-            q: schoneVraagTekst,
-            a: vraagData ? [...vraagData.a] : [],
-            correct: vraagData ? vraagData.correct : 0
-        };
-    });
-}
 
 // Schudt een kopie van een array in willekeurige volgorde (Fisher-Yates shuffle)
 function shuffleArray(array) {
