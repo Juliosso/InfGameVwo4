@@ -131,7 +131,7 @@ const difficultyNames = {
 let toastTimeout = null;
 let lastFinishLockToastAt = 0;
 let gameLoopStarted = false;
-let hardModeUnlocked = false;
+let hardModeUnlocked = true;
 
 let customCharacterAsset = null;
 let customCharacterUrl = null;
