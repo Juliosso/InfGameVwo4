@@ -47,11 +47,18 @@ function stopBgMusic() {
     }
 }
 
+function setAltitudeMeterVisible(visible) {
+    const meter = document.getElementById("altitude-meter");
+    if (!meter) return;
+    meter.classList.toggle("visible", visible);
+}
+
 function goToHome() {
     isPaused = true;
     clearInterval(timerInterval);
     clearPendingProjectiles();
     stopBgMusic();
+    setAltitudeMeterVisible(false);
     document.getElementById("hud").style.display = "none";
     quizOverlay.style.display = "none";
     winOverlay.style.display = "none";
@@ -66,6 +73,7 @@ function resetPlayerToStart(isQuizPenalty = false, customMessage = null) {
     player.jumpCount = 0;
     player.canDoubleJump = true;
     clearPendingProjectiles();
+    updateAltitudeMeter();
 
     if (isQuizPenalty) {
         score -= 1;
@@ -147,6 +155,9 @@ function startGame() {
     startOverlay.style.display = "none";
     winOverlay.style.display = "none";
 
+    setAltitudeMeterVisible(true);
+    updateAltitudeMeter();
+
     startBgMusic();
 
     if (timerInterval) clearInterval(timerInterval);
@@ -188,6 +199,8 @@ function update() {
                     isPaused = true;
                     clearInterval(timerInterval);
                     clearPendingProjectiles();
+                    updateAltitudeMeter();
+                    setAltitudeMeterVisible(false);
 
                     let unlockMelding = "";
                     if (selectedDifficulty === "gemiddeld" && !hardModeUnlocked) {
@@ -283,6 +296,8 @@ function update() {
     cameraY += (targetCameraY - cameraY) * 0.1;
     if (cameraY < 0) cameraY = 0;
     if (cameraY > worldHeight - canvas.height) cameraY = worldHeight - canvas.height;
+
+    updateAltitudeMeter();
 }
 
 function gameLoop() {
@@ -291,4 +306,24 @@ function gameLoop() {
         draw();
     }
     requestAnimationFrame(gameLoop);
+}
+
+function updateAltitudeMeter() {
+    const meter = document.getElementById("altitude-meter");
+    const fill = document.getElementById("altitude-fill");
+    const marker = document.getElementById("altitude-marker");
+    const percentText = document.getElementById("altitude-percent");
+    if (!meter || !fill || !marker || !percentText) return;
+
+    const goalPlatform = platforms.find((p) => p.isGoal);
+    const topY = (goalPlatform ? goalPlatform.y : 50) - player.height;
+    const startY = startCheckpoint.y;
+    const totalDistance = Math.max(1, startY - topY);
+
+    const progress = Math.max(0, Math.min(1, (startY - player.y) / totalDistance));
+    const pct = Math.round(progress * 100);
+
+    fill.style.height = `${pct}%`;
+    marker.style.bottom = `${pct}%`;
+    percentText.innerText = `${pct}%`;
 }
