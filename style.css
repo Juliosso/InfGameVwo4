@@ -146,6 +146,15 @@ canvas {
     canvas {
         max-height: calc(100dvh - 150px);
     }
+    #altitude-meter {
+        top: 40%;
+        right: 8px;
+        padding: 8px 5px;
+    }
+
+    .altitude-track {
+        height: min(170px, 30vh);
+    }
 }
 
 #instructions {
@@ -476,3 +485,69 @@ canvas {
     -moz-user-select: none;
     -ms-user-select: none;
 }
+
+#altitude-meter {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    z-index: 6;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 7px;
+    border-radius: 16px;
+    background: rgba(10, 14, 23, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    user-select: none;
+}
+
+#altitude-meter.visible {
+    display: flex;
+}
+
+.altitude-label,
+#altitude-percent {
+    font-size: 0.68em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1;
+}
+
+.altitude-track {
+    position: relative;
+    width: 10px;
+    height: min(260px, 44vh);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: visible;
+}
+
+#altitude-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #96c93d 0%, #00c6ff 60%, #0072ff 100%);
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.45);
+    transition: height 0.08s linear;
+}
+
+#altitude-marker {
+    position: absolute;
+    left: 50%;
+    bottom: 0%;
+    transform: translate(-50%, 50%);
+    font-size: 11px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0, 198, 255, 0.9);
+    transition: bottom 0.08s linear;
+}
+
